@@ -1,66 +1,37 @@
 export const NAV_LINKS = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Products", href: "#products" },
+  { name: "Product", href: "#product" },
+  { name: "Roadmap", href: "#roadmap" },
+  { name: "Partners", href: "#partners" },
+  { name: "Company", href: "#company" },
   { name: "FAQ", href: "#faq" },
-  { name: "Contact", href: "#contact" },
 ];
 
-export const PRODUCTS = [
+export const PARTNERS = [
   {
-    id: 1,
-    name: "Honey Ginger Lozenges",
-    description:
-      "Soothing relief for sore throats with natural honey and spicy ginger extracts.",
-    image: "/assets/images/candy1.jpg",
-    category: "Relief",
-    benefits: ["Natural Honey", "Immune Support", "Fast Acting"],
+    title: "Investors",
+    text: "Talk with us about the company, its plans and what pre-production requires.",
+    subject: "Investment enquiry",
   },
   {
-    id: 2,
-    name: "Vitamin C Herbal Gummies",
-    description:
-      "Daily immune booster made with real fruit juice and essential vitamins.",
-    image: "/assets/images/candy.jpg",
-    category: "Wellness",
-    benefits: ["Zinc Infused", "Sugar Free", "Kid Friendly"],
+    title: "Manufacturers",
+    text: "Tell us about your gummy production capability, quality systems and capacity.",
+    subject: "Manufacturing enquiry",
   },
   {
-    id: 3,
-    name: "Menthol Eucalyptus",
-    description:
-      "Clear your airways instantly with our extra-strength cooling formula.",
-    image: "/assets/images/candy2.jpg",
-    category: "Respiratory",
-    benefits: ["Intense Cooling", "Sugar-Free", "Long Lasting"],
+    title: "Distributors",
+    text: "Introduce your network and the places you serve, ahead of any launch.",
+    subject: "Distribution enquiry",
   },
-];
-
-export const HERO_BACKGROUNDS = [
-  "/assets/illustrations/annie-spratt-PPLCsqYUGTY-unsplash.svg",
-  "/assets/illustrations/neokarla-kiko-uucSXBMlqIU-unsplash.svg",
-  "/assets/illustrations/public-domain-vectors-Xtc7yxu-Jko-unsplash.svg",
+  {
+    title: "Health professionals",
+    text: "Share your perspective on formulation, dosage and responsible use.",
+    subject: "Health professional enquiry",
+  },
 ];
 
 export const FAQS = [
-  {
-    question: "Are Mel Medicated products safe for children?",
-    answer:
-      "Most of our products are safe for children over 6 years old. However, we always recommend consulting with a pediatrician before use, especially for our specialized medicated lines.",
-  },
-  {
-    question: "What makes your confectionery 'medicated'?",
-    answer:
-      "We infuse our confectionery with pharmaceutical-grade active ingredients like menthol, zinc, vitamin C, and natural herbal extracts that provide specific health benefits or symptom relief.",
-  },
-  {
-    question: "Are your products sugar-free?",
-    answer:
-      "We offer both traditional and sugar-free options to cater to different dietary needs. Our sugar-free range uses high-quality stevia and xylitol.",
-  },
-  {
-    question: "Where can I buy Mel Medicated products?",
-    answer:
-      "Our products are available in major pharmacies, supermarkets, and health stores nationwide. You can also order directly through our authorized distributors.",
-  },
+  { question: "Can I buy Mel products today?", answer: "Not yet. Mel is in pre-production and has no products on sale." },
+  { question: "What are you developing?", answer: "A vitamin C gummy. Its formulation, dosage and labelling are not final." },
+  { question: "Has the product been approved?", answer: "This site does not claim any regulatory approval or certification. Nothing here is medical advice." },
+  { question: "How can I work with Mel?", answer: "Choose the option that fits you under Partners, or send a message through the contact form." },
 ];

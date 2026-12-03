@@ -6,10 +6,8 @@ Modern landing page for Mel Medicated Confectionery PLC, built with React, Vite,
 
 ## What’s Included
 
-- Hero, about, product, testimonial, FAQ, contact, and footer sections.
-- Product detail dialog for the featured catalog.
-- Responsive layout with animated interactions and polished UI components.
-- Custom favicon served from `public/assets/favicon.png`.
+- Pre-production landing page: hero, product, roadmap, partners, company, FAQ, contact and footer.
+- `api/contact.js`, a Vercel function that forwards the contact form to Google Apps Script. It runs on Vercel or `vercel dev`, not plain `npm run dev`.
 
 ## Getting Started
 
@@ -32,5 +30,4 @@ The app runs on port `3000` by default.
 
 ## Notes
 
-- If you replace the favicon, update `public/assets/favicon.png` so the browser loads the new icon.
-- The page metadata in `index.html` is already configured for social previews and mobile web app behavior.
+- Do not add health claims, certifications, testimonials or availability statements without evidence and any required regulatory clearance.

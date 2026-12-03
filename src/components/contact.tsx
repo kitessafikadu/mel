@@ -2,124 +2,81 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 
-import { Instagram, Facebook, Twitter } from "lucide-react";
+const FIELDS = [
+  { id: "name", name: "Full Name", type: "text", autoComplete: "name" },
+  { id: "email", name: "Email Address", type: "email", autoComplete: "email" },
+  { id: "subject", name: "Subject", type: "text", autoComplete: "off" },
+];
 
-export default function Contact() {
+interface ContactProps {
+  subject: string;
+  onSubjectChange: (subject: string) => void;
+}
+
+const INPUT = "h-12 rounded-lg border-ink/20 bg-white text-ink";
+
+export default function Contact({ subject, onSubjectChange }: ContactProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
 
-    const scriptURL =
-      "https://script.google.com/macros/s/AKfycbxL0XvqW07frgZdfF1bcQ1xVU7OLme3ZCie4h-TW9-sqz1pU2w-DTCR34az9z5fOoH8Pw/exec"; // Paste URL from Step 3 here
-    const formData = new FormData(e.currentTarget);
-
     try {
-      await fetch(scriptURL, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: formData,
-        mode: "no-cors", // Important for Google Apps Script
+        body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
       });
-
-      toast.success("Message sent! We will get back to you soon.");
-      (e.target as HTMLFormElement).reset(); // Clear form
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      toast.success("Message sent. Thank you.");
+      form.reset();
+      onSubjectChange("");
     } catch (error) {
-      toast.error("Something went wrong. Please try again.");
-      console.error("Error!", error);
+      toast.error("Your message was not sent. Please try again.");
+      console.error(error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24 bg-slate-50">
-      {/* ... keeping your layout code identical ... */}
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="bg-white rounded-3xl overflow-hidden shadow-xl">
-          <div className="grid md:grid-cols-5">
-            <div className="md:col-span-2 bg-blue-700 p-10 md:p-14 text-white">
-              <h2 className="text-3xl font-bold mb-8">Get in Touch</h2>
-              <p className="text-blue-100 mb-12">
-                Have questions about our products or interested in becoming a
-                distributor? Our team is here to help.
-              </p>
-              <div className="flex gap-4 mt-16">
-                {[Facebook, Twitter, Instagram].map((Icon, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-blue-700 transition-colors"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="md:col-span-3 p-10 md:p-14">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">
-                      Full Name
-                    </label>
-                    <Input
-                      name="Full Name" // Must match Sheet Header
-                      placeholder="John Doe"
-                      required
-                      className="bg-slate-50 border-none h-12"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">
-                      Email Address
-                    </label>
-                    <Input
-                      name="Email Address" // Must match Sheet Header
-                      type="email"
-                      placeholder="john@example.com"
-                      required
-                      className="bg-slate-50 border-none h-12"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">
-                    Subject
-                  </label>
-                  <Input
-                    name="Subject" // Must match Sheet Header
-                    placeholder="Inquiry about distribution"
-                    required
-                    className="bg-slate-50 border-none h-12"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">
-                    Message
-                  </label>
-                  <Textarea
-                    name="Message" // Must match Sheet Header
-                    placeholder="How can we help you?"
-                    required
-                    className="bg-slate-50 border-none min-h-[150px] resize-none"
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  size="lg"
-                  className="w-full bg-blue-700 hover:bg-blue-800 text-white h-14 text-lg shadow-lg shadow-blue-700/20"
-                >
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
-          </div>
+    <section id="contact" className="section bg-cobalt">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div className="text-white">
+          <h2 className="h2 text-white">Start a conversation</h2>
+          <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-white/85">
+            Tell us who you are and how you would like to work with Mel.
+          </p>
         </div>
-      </div>{" "}
+        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 md:p-9">
+          {FIELDS.map((field) => (
+            <div key={field.id} className={field.id === "subject" ? "sm:col-span-2" : ""}>
+              <label htmlFor={field.id} className="mb-2 block text-sm font-bold">{field.name}</label>
+              <Input
+                id={field.id} name={field.name} type={field.type} autoComplete={field.autoComplete} maxLength={200} required className={INPUT}
+                {...(field.id === "subject" ? { value: subject, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onSubjectChange(e.target.value) } : {})}
+              />
+            </div>
+          ))}
+          <div className="sm:col-span-2">
+            <label htmlFor="message" className="mb-2 block text-sm font-bold">Message</label>
+            <Textarea id="message" name="Message" maxLength={5000} required className="min-h-36 rounded-lg border-ink/20 bg-white" />
+          </div>
+          {/* Spam trap: hidden from people, often filled in by bots. */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+          <button type="submit" disabled={isSubmitting} className="btn btn-primary h-14 disabled:opacity-60 sm:col-span-2">
+            {isSubmitting ? "Sending message" : "Send message"}
+          </button>
+          <p className="text-sm text-body sm:col-span-2">
+            The details you enter are saved to a Google Sheet and used to respond to your enquiry.
+          </p>
+        </form>
+      </div>
     </section>
   );
 }

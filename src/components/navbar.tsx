@@ -1,85 +1,40 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const close = () => setIsOpen(false);
 
   return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5 mb-4"}`}
-    >
-      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <div className="bg-white/90 backdrop-blur-sm p-2 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-            <img
-              src="/assets/logos/logo-nobg.png"
-              alt="Mel Logo"
-              className="h-8 w-auto"
-            />
-          </div>
-        </div>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-white" onKeyDown={(e) => e.key === "Escape" && close()}>
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <a href="#home" onClick={close}>
+          <img src="/assets/logos/logo.webp" alt="Mel Medicated Confectionery PLC, home" className="h-12 w-auto" />
+        </a>
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-blue-700 ${scrolled ? "text-slate-600" : "text-white/90"}`}
-            >
+            <a key={link.name} href={link.href} className="text-[0.95rem] font-semibold text-body hover:text-cobalt">
               {link.name}
             </a>
           ))}
-        </div>
-
-        {/* Mobile Toggle */}
-        <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? (
-            <X className="text-slate-900" />
-          ) : (
-            <Menu
-              className={
-                scrolled ? "text-slate-900" : "text-slate-900 md:text-white"
-              }
-            />
-          )}
+          <a href="#contact" className="btn btn-primary min-h-11 px-5">Contact us</a>
+        </nav>
+        <button type="button" className="-mr-2 p-3 lg:hidden" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} aria-controls="mobile-menu" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X /> : <Menu />}
         </button>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b"
-          >
-            <div className="flex flex-col p-4 gap-4">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-slate-600 font-medium py-2 border-b border-slate-50"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      {isOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="wrap absolute inset-x-0 flex flex-col border-b border-ink/10 bg-white pb-5 shadow-lg lg:hidden">
+          {NAV_LINKS.map((link) => (
+            <a key={link.name} href={link.href} onClick={close} className="border-b border-ink/10 py-4 font-semibold">
+              {link.name}
+            </a>
+          ))}
+          <a href="#contact" onClick={close} className="btn btn-primary mt-5">Contact us</a>
+        </nav>
+      )}
+    </header>
   );
 };
 
