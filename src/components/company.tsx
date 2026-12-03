@@ -8,13 +8,14 @@ const Company = () => (
           bring a vitamin C gummy to production.
         </p>
       </div>
-      <div className="flex items-center gap-5 self-center rounded-2xl bg-white p-7">
-        <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-full bg-citrus text-2xl font-extrabold text-ink">BT</span>
-        <div>
-          <h3 className="text-xl font-bold">Bethlehem Tesfaye</h3>
-          <p className="text-body">Founder and CEO</p>
-        </div>
-      </div>
+      <figure className="flex flex-col items-center gap-5 self-center rounded-2xl bg-white p-6 text-center sm:flex-row sm:gap-7 sm:text-left">
+        <img src="/assets/team/bethlehem-tesfaye.webp" alt="Bethlehem Tesfaye" width={348} height={348} loading="lazy" className="size-44 shrink-0 rounded-2xl rounded-tr-[3.5rem] object-cover" />
+        <figcaption>
+          <h3 className="text-2xl font-bold">Bethlehem Tesfaye</h3>
+          <p className="mt-1 text-body">Founder and CEO</p>
+          <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-12 rounded-full bg-citrus sm:mx-0" />
+        </figcaption>
+      </figure>
     </div>
   </section>
 );
