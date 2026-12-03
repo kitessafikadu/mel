@@ -42,7 +42,7 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="section bg-cobalt">
+    <section id="contact" className="on-dark section bg-ink">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <div className="text-white">
           <h2 className="h2 text-white">Start a conversation</h2>
@@ -50,7 +50,7 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
             Tell us who you are and how you would like to work with Mel.
           </p>
         </div>
-        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 md:p-9">
+        <form onSubmit={handleSubmit} className="[&_:focus-visible]:outline-cobalt grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 md:p-9">
           {FIELDS.map((field) => (
             <div key={field.id} className={field.id === "subject" ? "sm:col-span-2" : ""}>
               <label htmlFor={field.id} className="mb-2 block text-sm font-bold">{field.name}</label>

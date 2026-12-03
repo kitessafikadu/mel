@@ -5,7 +5,7 @@ const STEPS = [
 ];
 
 const Roadmap = () => (
-  <section id="roadmap" className="section bg-ink text-white">
+  <section id="roadmap" className="on-dark section bg-ink text-white">
     <div className="wrap">
       <h2 className="h2 text-white">The path to market</h2>
       <ol className="mt-14 grid md:grid-cols-3">

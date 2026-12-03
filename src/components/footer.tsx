@@ -1,7 +1,7 @@
 import { NAV_LINKS } from "@/lib/constants";
 
 const Footer = () => (
-  <footer className="bg-ink py-14 text-white/75">
+  <footer className="on-dark bg-night py-14 text-white/75">
     <div className="wrap">
       <div className="flex flex-col justify-between gap-8 md:flex-row">
         <div>

@@ -196,14 +196,18 @@
   --color-cobalt: #064c8f;
   --color-cobalt-deep: #04386d;
   --color-ink: #041c47;
-  --color-mist: #edf6fd;
+  --color-mist: #faf8f4;
+  --color-zest: #fff1d6;
+  --color-citrus-deep: #f29a00;
+  --color-night: #02102e;
   --color-citrus: #ffb020;
   --color-body: #475472;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 h1, h2, h3 { text-wrap: balance; }
-:focus-visible { outline: 3px solid var(--color-citrus); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--color-citrus); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -216,6 +220,6 @@ h1, h2, h3 { text-wrap: balance; }
   .h2 { @apply text-3xl font-extrabold tracking-tight text-ink md:text-[2.5rem] md:leading-[1.15]; }
   .lead { @apply max-w-[60ch] text-lg leading-relaxed text-body; }
   .btn { @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 font-bold transition-colors; }
-  .btn-primary { @apply bg-cobalt text-white hover:bg-cobalt-deep; }
+  .btn-primary { @apply bg-citrus text-ink hover:bg-citrus-deep; }
   .btn-secondary { @apply border border-ink/20 bg-white text-ink hover:border-cobalt hover:text-cobalt; }
 }
