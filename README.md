@@ -1,33 +1,91 @@
-# Mel Medicated Confectionery PLC
+<div align="center">
 
-> Sweetening the Path to Better Health
+<img src="public/assets/logos/logo.webp" alt="Mel Medicated Confectionery PLC" width="320">
 
-Modern landing page for Mel Medicated Confectionery PLC, built with React, Vite, TypeScript, Tailwind CSS, Framer Motion, Radix UI, and shadcn-style components.
+### Sweetening the path to better health
 
-## What’s Included
+The company website of Mel Medicated Confectionery PLC, which is developing a vitamin C gummy.<br>
+**Current stage: pre-production. Nothing is on sale.**
 
-- Pre-production landing page: hero, product, roadmap, partners, company, FAQ, contact and footer.
-- `api/contact.js`, a Vercel function that forwards the contact form to Google Apps Script. It runs on Vercel or `vercel dev`, not plain `npm run dev`.
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploys_on-Vercel-black?logo=vercel)
 
-## Getting Started
+<img src="docs/preview.png" alt="Screenshot of the home page" width="840">
 
-Install dependencies, then start the development server:
+</div>
+
+## ✨ What's on the site
+
+| Section | Purpose |
+| --- | --- |
+| Hero | States the product and stage |
+| Product | What is known and what is not yet final |
+| Roadmap | Pre-production → production → market |
+| Partners | Routes for investors, manufacturers, distributors and health professionals |
+| Company | Founder |
+| FAQ and contact | Common questions and the enquiry form |
+
+## 🚀 Quick start
+
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The app runs on port `3000` by default.
+Open <http://localhost:3000>.
 
-## Available Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check types |
 
-- `npm run dev` - start the Vite dev server.
-- `npm run build` - type-check and build for production.
-- `npm run lint` - run ESLint across the project.
-- `npm run typecheck` - run the TypeScript compiler without emitting files.
-- `npm run preview` - preview the production build locally.
+## 🗂️ Project structure
 
-## Notes
+```text
+app/
+  api/contact/route.js   Contact form endpoint
+  layout.tsx             Page shell and metadata
+  page.tsx               Home page
+  globals.css            Colors, type and shared styles
+  icon.png, favicon.ico  Candy icons
+components/              One file per page section
+lib/constants.ts         Navigation, partner and FAQ content
+public/                  Logo, founder photo, social image
+```
 
-- Do not add health claims, certifications, testimonials or availability statements without evidence and any required regulatory clearance.
+## ✉️ Contact form
+
+The form posts to `/api/contact`, which validates the input and forwards it to a Google Apps Script that writes to a Google Sheet. It includes a hidden spam trap and protection against spreadsheet formula injection.
+
+To use a different script, set `CONTACT_SCRIPT_URL` (see `.env.example`).
+
+> [!IMPORTANT]
+> Submitting the form locally writes to the real sheet unless you set `CONTACT_SCRIPT_URL` to a test script.
+
+## 🎨 Brand
+
+| Color | Hex | Use |
+| --- | --- | --- |
+| Citrus | `#ffb020` | Vitamin C: hero and main buttons |
+| Cobalt | `#064c8f` | Links and accents |
+| Ink | `#041c47` | Text and dark sections |
+| Zest | `#fff1d6` | Hero background |
+
+Type: Manrope, self-hosted.
+
+## ☁️ Deployment
+
+Deploys on Vercel. `vercel.json` sets the framework to Next.js. Pushing a branch creates a preview.
+
+The public address used in metadata is set in `app/layout.tsx`. Update it when a custom domain is added.
+
+## ✅ Content rules
+
+Do not add health claims, certifications, testimonials or availability statements without evidence and any required regulatory clearance.
