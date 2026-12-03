@@ -1,7 +1,7 @@
 // Original illustration. It is not a picture of the product.
 const Gummy = ({ x, y, s, r, top, side }: { x: number; y: number; s: number; r: number; top: string; side: string }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <ellipse cx="0" cy="62" rx="92" ry="16" fill="#041a4d" opacity="0.35" />
+    <ellipse cx="0" cy="62" rx="92" ry="16" fill="#02102e" opacity="0.35" />
     <path d="M-90 40C-90-45-52-86 0-86s90 41 90 126c0 14-40 24-90 24s-90-10-90-24Z" fill={side} />
     <path d="M-76 28C-74-40-42-72 0-72s72 30 76 92c-20 16-132 18-152 8Z" fill={top} />
     <path d="M-52-14C-46-42-28-57-6-60" stroke="#fff" strokeWidth="11" strokeLinecap="round" fill="none" opacity="0.7" />
@@ -12,7 +12,7 @@ const Gummy = ({ x, y, s, r, top, side }: { x: number; y: number; s: number; r: 
 const GummyArt = () => (
   <figure className="overflow-hidden rounded-[2rem] rounded-tr-[8rem] bg-cobalt">
     <svg viewBox="0 0 520 460" className="block w-full" aria-hidden="true">
-      <circle cx="390" cy="120" r="190" fill="#1750c4" />
+      <circle cx="390" cy="120" r="190" fill="#0a6bb4" />
       <Gummy x={190} y={175} s={0.95} r={-12} top="#ffc247" side="#e99200" />
       <Gummy x={355} y={285} s={1.15} r={9} top="#ffa62b" side="#d97500" />
       <Gummy x={135} y={335} s={0.62} r={7} top="#ffd36b" side="#eea514" />

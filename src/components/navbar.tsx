@@ -10,7 +10,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-white" onKeyDown={(e) => e.key === "Escape" && close()}>
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <a href="#home" onClick={close}>
-          <img src="/assets/logos/logo.webp" alt="Mel Medicated Confectionery PLC, home" className="h-12 w-auto" />
+          <img src="/assets/logos/logo.webp" alt="Mel Medicated Confectionery PLC, home" className="h-14 w-auto" />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
