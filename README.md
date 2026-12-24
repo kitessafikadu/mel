@@ -58,6 +58,7 @@ app/
   globals.css            Colors, type and shared styles
   manifest.ts            Web app manifest
 components/              One file per page section
+server/                  Backend code: contact storage, rate limit
 lib/constants.ts         Navigation, partner and FAQ content
 public/                  Favicons, app icons, social image, assets/logos, founder photo
 ```
@@ -96,7 +97,13 @@ Each IP address can send 5 messages per 10 minutes, counted per server instance.
 | Ink | `#041c47` | Text and dark sections |
 | Zest | `#fff1d6` | Hero background |
 
+Dark mode follows the device setting. Its colors are in `app/globals.css`. Use `fg` and `surface` for text and backgrounds that change with the theme.
+
 Type: Manrope, self-hosted.
+
+## 🧱 Backend
+
+`app/api/` holds thin endpoints that read a request and return a response. `server/` holds the logic behind them. Never import `server/` from a client component. To store enquiries somewhere other than the Google Sheet, change `saveContact` in `server/contact.js`.
 
 ## ☁️ Deployment
 

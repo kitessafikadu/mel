@@ -23,7 +23,7 @@ const Product = () => (
       </div>
       <dl className="border-t-4 border-cobalt">
         {DETAILS.map(([term, value]) => (
-          <div key={term} className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-ink/10 py-4">
+          <div key={term} className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-fg/10 py-4">
             <dt className="text-body">{term}</dt>
             <dd className="font-bold">{value}</dd>
           </div>

@@ -10,7 +10,7 @@ const Company = () => (
           bring a vitamin C gummy to production.
         </p>
       </div>
-      <figure className="flex flex-col items-center gap-5 self-center rounded-2xl bg-white p-6 text-center sm:flex-row sm:gap-7 sm:text-left">
+      <figure className="flex flex-col items-center gap-5 self-center rounded-2xl bg-surface p-6 text-center sm:flex-row sm:gap-7 sm:text-left">
         <Image src="/assets/team/bethlehem-tesfaye.webp" alt="Bethlehem Tesfaye" width={348} height={348} sizes="176px" quality={75} className="size-44 shrink-0 rounded-2xl rounded-tr-[3.5rem] object-cover" />
         <figcaption>
           <h3 className="text-2xl font-bold">Bethlehem Tesfaye</h3>

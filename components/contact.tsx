@@ -47,7 +47,7 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
             Tell us who you are and how you would like to work with Mel.
           </p>
         </div>
-        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 md:p-9">
+        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-surface p-6 sm:grid-cols-2 md:p-9">
           <label className="grid gap-2 text-sm font-bold">
             Full Name
             <input className="field" name="Full Name" autoComplete="name" maxLength={200} required />
@@ -71,7 +71,7 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
           <button type="submit" disabled={status === "sending"} className="btn btn-primary h-14 sm:col-span-2">
             {status === "sending" ? "Sending message" : "Send message"}
           </button>
-          <p role="status" className={`rounded-lg font-bold sm:col-span-2 ${MESSAGES[status] ? "p-4" : "sr-only"} ${status === "sent" ? "bg-emerald-50 text-emerald-900" : "bg-red-50 text-red-900"}`}>
+          <p role="status" className={`rounded-lg font-bold sm:col-span-2 ${MESSAGES[status] ? "p-4" : "sr-only"} ${status === "sent" ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
             {MESSAGES[status]}
           </p>
           <p className="text-sm text-body sm:col-span-2">
