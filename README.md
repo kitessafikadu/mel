@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/logos/logo.webp" alt="Mel Medicated Confectionery PLC" width="320">
+<img src="public/assets/logos/logo.svg" alt="Mel" width="260">
 
 ### Sweetening the path to better health
 
@@ -54,11 +54,25 @@ app/
   layout.tsx             Page shell and metadata
   page.tsx               Home page
   globals.css            Colors, type and shared styles
-  icon.png, favicon.ico  Candy icons
+  manifest.ts            Web app manifest
 components/              One file per page section
 lib/constants.ts         Navigation, partner and FAQ content
-public/                  Logo, founder photo, social image
+public/                  Favicons, app icons, social image, assets/logos, founder photo
 ```
+
+## 🎨 Logo files
+
+All brand files live in `public/`.
+
+| File | Use |
+| --- | --- |
+| `assets/logos/logo.svg`, `logo.png` | Main logo, for light backgrounds |
+| `assets/logos/logo-reversed.svg`, `logo-reversed.png` | Dark-mode logo, for navy or dark backgrounds |
+| `assets/logos/mark.svg`, `mark.png` | The "m" mark alone |
+| `favicon.ico`, `icon.svg` | Browser tab icons |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (see `app/manifest.ts`) |
+| `apple-touch-icon.png` | iOS home screen icon |
+| `og.png` | Social sharing image (1200 x 630) |
 
 ## ✉️ Contact form
 

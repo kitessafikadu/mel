@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { NAV_LINKS } from "@/lib/constants";
 
 const Footer = () => (
@@ -5,7 +6,8 @@ const Footer = () => (
     <div className="wrap">
       <div className="flex flex-col justify-between gap-8 md:flex-row">
         <div>
-          <p className="text-xl font-extrabold text-white">Mel Medicated Confectionery PLC</p>
+          <Image src="/assets/logos/logo-reversed.svg" alt="Mel" width={332} height={138} unoptimized className="h-12 w-auto" />
+          <p className="mt-4 text-lg font-bold text-white">Mel Medicated Confectionery PLC</p>
           <p className="mt-2">Sweetening the path to better health</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-7 gap-y-3">
