@@ -4,8 +4,8 @@
 
 ### Sweetening the path to better health
 
-The company website of Mel Medicated Confectionery PLC, which is developing a vitamin C gummy.<br>
-**Current stage: pre-production. Nothing is on sale.**
+The company website of Mel Medicated Confectionery PLC, which is developing sugar-free vitamin C gummies for children in Ethiopia and East Africa.<br>
+**Current stage: pre-production, with a prototype developed. Nothing is on sale.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
@@ -20,11 +20,11 @@ The company website of Mel Medicated Confectionery PLC, which is developing a vi
 
 | Section | Purpose |
 | --- | --- |
-| Hero | States the product and stage |
+| Hero | States the mission and stage |
 | Product | What is known and what is not yet final |
-| Roadmap | Pre-production → production → market |
-| Partners | Routes for investors, manufacturers, distributors and health professionals |
-| Company | Founder |
+| Roadmap | Prototype → pre-production → production → market |
+| Partners | Routes for research companies, investors and manufacturers |
+| Company | Why Mel exists, and its founder |
 | FAQ and contact | Common questions and the enquiry form |
 
 ## 🚀 Quick start
@@ -58,6 +58,7 @@ app/
   globals.css            Colors, type and shared styles
   manifest.ts            Web app manifest
 components/              One file per page section
+server/                  Backend code: contact storage, rate limit
 lib/constants.ts         Navigation, partner and FAQ content
 public/                  Favicons, app icons, social image, assets/logos, founder photo
 ```
@@ -78,14 +79,21 @@ All brand files live in `public/`.
 
 ## ✉️ Contact form
 
-The form posts to `/api/contact`, which validates the input and forwards it to a Google Apps Script that writes to a Google Sheet. It includes a hidden spam trap and protection against spreadsheet formula injection.
+The form posts to `/api/contact`, which validates the input and sends it to every channel you configure. It includes a hidden spam trap. Each IP address can send 5 messages per 10 minutes, counted per server instance.
 
-Set `CONTACT_SCRIPT_URL` to the script URL (see `.env.example`). Without it, every submission fails. Never commit the URL: this repository is public.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Emails each message through Resend |
+| `RESEND_FROM` | Sender, on a domain verified in Resend, such as `Mel <website@your-domain>` |
+| `CONTACT_TO` | Recipient, defaults to `bethlehem276@gmail.com` |
+| `CONTACT_SCRIPT_URL` | Saves each message to a Google Sheet through an Apps Script |
 
-Each IP address can send 5 messages per 10 minutes, counted per server instance.
+Set `RESEND_API_KEY`, `CONTACT_SCRIPT_URL` or both. With neither, every submission fails. With both, the form succeeds if at least one works, and the other's error is logged.
+
+Without `RESEND_FROM`, Resend's test sender is used. It only delivers to the address of the Resend account itself.
 
 > [!IMPORTANT]
-> Use a test script for local development and Vercel previews, so test messages stay out of the real sheet.
+> Never commit these values: this repository is public. With real values in `.env`, the local form sends real messages.
 
 ## 🎨 Brand
 
@@ -96,7 +104,13 @@ Each IP address can send 5 messages per 10 minutes, counted per server instance.
 | Ink | `#041c47` | Text and dark sections |
 | Zest | `#fff1d6` | Hero background |
 
+Dark mode follows the device setting. Its colors are in `app/globals.css`. Use `fg` and `surface` for text and backgrounds that change with the theme.
+
 Type: Manrope, self-hosted.
+
+## 🧱 Backend
+
+`app/api/` holds thin endpoints that read a request and return a response. `server/` holds the logic behind them. Never import `server/` from a client component. To add or replace a delivery channel, change `saveContact` in `server/contact.js`.
 
 ## ☁️ Deployment
 

@@ -3,7 +3,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 
 const title = "Mel Medicated Confectionery PLC";
-const description = "Mel Medicated Confectionery PLC is developing a vitamin C gummy. Currently in pre-production.";
+const description = "Mel Medicated Confectionery PLC is developing sugar-free vitamin C gummies for children in Ethiopia and East Africa.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mel-medicated.vercel.app"),
@@ -22,7 +22,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#041c47" };
+// Rebuild pages daily, so the footer year stays current without a deploy.
+export const revalidate = 86400;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1428" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

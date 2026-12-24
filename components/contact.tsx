@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 interface ContactProps {
   subject: string;
@@ -12,7 +13,7 @@ const MESSAGES: Partial<Record<Status, string>> = {
   sent: "Message sent. Thank you.",
   invalid: "Your message was not sent. Check your email address and try again.",
   limited: "Your message was not sent. Too many messages came from your network. Please try again in 10 minutes.",
-  failed: "Your message was not sent. Please try again.",
+  failed: `Your message was not sent. Please try again or email ${CONTACT_EMAIL}.`,
 };
 
 export default function Contact({ subject, onSubjectChange }: ContactProps) {
@@ -46,8 +47,12 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
           <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-white/85">
             Tell us who you are and how you would like to work with Mel.
           </p>
+          <p className="mt-6 text-white/85">
+            Or email us at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-words font-bold text-citrus underline">{CONTACT_EMAIL}</a>
+          </p>
         </div>
-        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 md:p-9">
+        <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-surface p-6 sm:grid-cols-2 md:p-9">
           <label className="grid gap-2 text-sm font-bold">
             Full Name
             <input className="field" name="Full Name" autoComplete="name" maxLength={200} required />
@@ -71,11 +76,11 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
           <button type="submit" disabled={status === "sending"} className="btn btn-primary h-14 sm:col-span-2">
             {status === "sending" ? "Sending message" : "Send message"}
           </button>
-          <p role="status" className={`rounded-lg font-bold sm:col-span-2 ${MESSAGES[status] ? "p-4" : "sr-only"} ${status === "sent" ? "bg-emerald-50 text-emerald-900" : "bg-red-50 text-red-900"}`}>
+          <p role="status" className={`rounded-lg font-bold sm:col-span-2 ${MESSAGES[status] ? "p-4" : "sr-only"} ${status === "sent" ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
             {MESSAGES[status]}
           </p>
           <p className="text-sm text-body sm:col-span-2">
-            The details you enter are saved to a Google Sheet and used to respond to your enquiry.{" "}
+            The details you enter are sent to our team and used only to respond to your enquiry.{" "}
             <Link href="/privacy" className="font-semibold text-cobalt underline">Privacy policy</Link>
           </p>
         </form>

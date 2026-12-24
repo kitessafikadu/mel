@@ -10,7 +10,7 @@ import Roadmap from "@/components/roadmap";
 export default function Home() {
   return (
     <div className="overflow-x-clip">
-      <a href="#main" className="sr-only z-[60] rounded bg-white p-3 font-bold focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <a href="#main" className="sr-only z-[60] rounded bg-surface p-3 font-bold focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         Skip to content
       </a>
       <Navbar />

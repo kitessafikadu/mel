@@ -15,6 +15,7 @@ function post(fields, ip) {
 
 beforeEach(() => {
   sent = [];
+  delete process.env.RESEND_API_KEY;
   process.env.CONTACT_SCRIPT_URL = "http://script.test";
   globalThis.fetch = async (url, options) => {
     sent.push(options.body);
@@ -63,4 +64,32 @@ test("fails when the script URL is missing or the script reports an error", asyn
   process.env.CONTACT_SCRIPT_URL = "http://script.test";
   globalThis.fetch = async () => new Response('{"result":"error"}');
   assert.equal((await post(VALID, "unset")).status, 502);
+});
+
+test("emails the message through Resend, without the sheet escape", async () => {
+  delete process.env.CONTACT_SCRIPT_URL;
+  process.env.RESEND_API_KEY = "re_test";
+  let request;
+  globalThis.fetch = async (url, options) => {
+    request = { url, ...options };
+    return Response.json({ id: "1" });
+  };
+  const fields = { ...VALID, "Full Name": "+Test", Subject: "Hi\nBcc: x" };
+  assert.equal((await post(fields, "email")).status, 200);
+  const email = JSON.parse(request.body);
+  assert.equal(request.url, "https://api.resend.com/emails");
+  assert.equal(request.headers.Authorization, "Bearer re_test");
+  assert.equal(email.reply_to, "a@example.com");
+  assert.equal(email.subject, "Mel website: Hi Bcc: x");
+  assert.equal(email.text, "From: +Test <a@example.com>\n\nHello");
+});
+
+test("succeeds when one of two channels fails, fails when both do", async () => {
+  process.env.RESEND_API_KEY = "re_test";
+  globalThis.fetch = async (url) =>
+    url.includes("resend") ? new Response("no", { status: 403 }) : new Response('{"result":"success"}');
+  assert.equal((await post(VALID, "one")).status, 200);
+
+  globalThis.fetch = async () => new Response("no", { status: 500 });
+  assert.equal((await post(VALID, "one")).status, 502);
 });

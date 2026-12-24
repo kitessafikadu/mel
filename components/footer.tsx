@@ -17,10 +17,9 @@ const Footer = () => (
           ))}
         </nav>
       </div>
-      <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-sm md:flex-row">
-        <p>No product described here is on sale. Nothing on this site is medical advice.</p>
-        <p>© {new Date().getFullYear()} Mel Medicated Confectionery PLC</p>
-      </div>
+      <p className="mt-10 border-t border-white/15 pt-6 text-sm">
+        © {new Date().getFullYear()} Mel Medicated Confectionery PLC
+      </p>
     </div>
   </footer>
 );

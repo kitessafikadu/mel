@@ -3,8 +3,11 @@
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --color-cobalt: #064c8f;
+  /* ink and night stay dark in both themes. Use fg and surface for text and backgrounds that switch. */
   --color-ink: #041c47;
   --color-night: #02102e;
+  --color-fg: #041c47;
+  --color-surface: #ffffff;
   --color-body: #475472;
   --color-mist: #faf8f4;
   --color-zest: #fff1d6;
@@ -19,8 +22,18 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-white font-sans text-ink antialiased; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-cobalt: #8cc2ff;
+      --color-fg: #eef3fc;
+      --color-surface: #0a1428;
+      --color-body: #b3bfd6;
+      --color-mist: #101c36;
+      --color-zest: #14213d;
+    }
+  }
+  html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-surface font-sans text-fg antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 2px; }
@@ -35,11 +48,11 @@
   .lead { @apply max-w-[60ch] text-lg leading-relaxed text-body; }
   .btn { @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 font-bold transition-colors disabled:cursor-wait disabled:opacity-60; }
   .btn-primary { @apply bg-citrus text-ink hover:bg-citrus-deep; }
-  .btn-secondary { @apply border border-ink/20 bg-white text-ink hover:border-cobalt hover:text-cobalt; }
-  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-base text-ink; }
+  .btn-secondary { @apply border border-fg/20 bg-surface text-fg hover:border-cobalt hover:text-cobalt; }
+  .field { @apply w-full rounded-lg border border-fg/20 bg-surface px-4 py-3 text-base text-fg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html { color-scheme: light dark; scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

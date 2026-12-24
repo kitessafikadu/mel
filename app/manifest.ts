@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Mel Medicated Confectionery PLC",
     short_name: "Mel",
-    description: "Vitamin C gummies, currently in pre-production.",
+    description: "Sugar-free vitamin C gummies for children, in development.",
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

@@ -11,10 +11,13 @@ const Navbar = () => {
   const close = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-white" onKeyDown={(e) => e.key === "Escape" && close()}>
+    <header className="sticky top-0 z-50 border-b border-fg/10 bg-surface" onKeyDown={(e) => e.key === "Escape" && close()}>
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/#home" onClick={close}>
-          <Image src="/assets/logos/logo.svg" alt="Mel, home" width={332} height={138} priority unoptimized className="h-11 w-auto" />
+          <picture>
+            <source srcSet="/assets/logos/logo-reversed.svg" media="(prefers-color-scheme: dark)" />
+            <Image src="/assets/logos/logo.svg" alt="Mel, home" width={332} height={138} priority unoptimized className="h-11 w-auto" />
+          </picture>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
@@ -29,9 +32,9 @@ const Navbar = () => {
         </button>
       </div>
       {isOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="wrap absolute inset-x-0 flex flex-col border-b border-ink/10 bg-white pb-5 shadow-lg lg:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="wrap absolute inset-x-0 flex flex-col border-b border-fg/10 bg-surface pb-5 shadow-lg lg:hidden">
           {NAV_LINKS.map((link) => (
-            <Link key={link.name} href={link.href} onClick={close} className="border-b border-ink/10 py-4 font-semibold">
+            <Link key={link.name} href={link.href} onClick={close} className="border-b border-fg/10 py-4 font-semibold">
               {link.name}
             </Link>
           ))}
