@@ -3,7 +3,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 
 const title = "Mel Medicated Confectionery PLC";
-const description = "Mel Medicated Confectionery PLC is developing a vitamin C gummy. Currently in pre-production.";
+const description = "Mel Medicated Confectionery PLC is developing sugar-free vitamin C gummies for children in Ethiopia and East Africa.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mel-medicated.vercel.app"),

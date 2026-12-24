@@ -4,8 +4,8 @@
 
 ### Sweetening the path to better health
 
-The company website of Mel Medicated Confectionery PLC, which is developing a vitamin C gummy.<br>
-**Current stage: pre-production. Nothing is on sale.**
+The company website of Mel Medicated Confectionery PLC, which is developing sugar-free vitamin C gummies for children in Ethiopia and East Africa.<br>
+**Current stage: pre-production, with a prototype developed. Nothing is on sale.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
@@ -20,11 +20,11 @@ The company website of Mel Medicated Confectionery PLC, which is developing a vi
 
 | Section | Purpose |
 | --- | --- |
-| Hero | States the product and stage |
+| Hero | States the mission and stage |
 | Product | What is known and what is not yet final |
-| Roadmap | Pre-production → production → market |
-| Partners | Routes for investors, manufacturers, distributors and health professionals |
-| Company | Founder |
+| Roadmap | Prototype → pre-production → production → market |
+| Partners | Routes for research companies, investors and manufacturers |
+| Company | Why Mel exists, and its founder |
 | FAQ and contact | Common questions and the enquiry form |
 
 ## 🚀 Quick start

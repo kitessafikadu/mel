@@ -10,30 +10,27 @@ export const NAV_LINKS = [
 
 export const PARTNERS = [
   {
+    title: "Research companies",
+    text: "Help us test and refine the formulation, dosage, stability and safety for children.",
+    subject: "Research enquiry",
+  },
+  {
     title: "Investors",
-    text: "Talk with us about the company, its plans and what pre-production requires.",
+    text: "Fund the step from prototype to production. Ask us about our plans and what we need.",
     subject: "Investment enquiry",
   },
   {
     title: "Manufacturers",
-    text: "Tell us about your gummy production capability, quality systems and capacity.",
+    text: "Make sugar-free gummies with us. Tell us about your capability, quality systems and capacity.",
     subject: "Manufacturing enquiry",
-  },
-  {
-    title: "Distributors",
-    text: "Introduce your network and the places you serve, ahead of any launch.",
-    subject: "Distribution enquiry",
-  },
-  {
-    title: "Health professionals",
-    text: "Share your perspective on formulation, dosage and responsible use.",
-    subject: "Health professional enquiry",
   },
 ];
 
 export const FAQS = [
-  { question: "Can I buy Mel products today?", answer: "Not yet. Mel is in pre-production and has no products on sale." },
-  { question: "What are you developing?", answer: "A vitamin C gummy. Its formulation, dosage and labelling are not final." },
-  { question: "Has the product been approved?", answer: "This site does not claim any regulatory approval or certification. Nothing here is medical advice." },
+  { question: "Can I buy Mel gummies today?", answer: "Not yet. We have a prototype, and no products are on sale." },
+  { question: "What are you developing?", answer: "A sugar-free vitamin C gummy, designed for children first. Its formulation and dosage are not final." },
+  { question: "What age will it be for?", answer: "Research will set the age guidance and dosage. We will publish both before the product goes on sale." },
+  { question: "Has the product been approved?", answer: "Not yet. This site does not claim any regulatory approval or certification. Nothing here is medical advice." },
+  { question: "Where will it be available?", answer: "We plan to start in Ethiopia, then reach other countries in East Africa." },
   { question: "How can I work with Mel?", answer: "Choose the option that fits you under Partners, or send a message through the contact form." },
 ];

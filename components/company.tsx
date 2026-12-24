@@ -4,10 +4,13 @@ const Company = () => (
   <section id="company" className="section bg-mist">
     <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h2 className="h2">The company</h2>
+        <h2 className="h2">Why Mel exists</h2>
         <p className="lead mt-6">
-          Mel Medicated Confectionery PLC is an early-stage company working to
-          bring a vitamin C gummy to production.
+          Bethlehem Tesfaye founded Mel to help prevent vitamin C deficiency
+          with something children look forward to: a sweet, sugar-free gummy.
+        </p>
+        <p className="lead mt-4">
+          We are starting in Ethiopia, with the rest of East Africa next.
         </p>
       </div>
       <figure className="flex flex-col items-center gap-5 self-center rounded-2xl bg-surface p-6 text-center sm:flex-row sm:gap-7 sm:text-left">

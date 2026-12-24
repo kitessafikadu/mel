@@ -3,8 +3,8 @@ import { PARTNERS } from "@/lib/constants";
 const Partners = ({ onSelect }: { onSelect: (subject: string) => void }) => (
   <section id="partners" className="section">
     <div className="wrap">
-      <h2 className="h2">Who we want to hear from</h2>
-      <p className="lead mt-5">Choose what describes you, and we will fill in the subject of your message.</p>
+      <h2 className="h2">Help us bring Mel to children</h2>
+      <p className="lead mt-5">We need three kinds of partner to move from prototype to production. Choose yours, and we will fill in the subject of your message.</p>
       <ul className="mt-12 border-t border-fg/10">
         {PARTNERS.map((p) => (
           <li key={p.title} className="grid gap-3 border-b border-fg/10 py-7 md:grid-cols-[14rem_1fr_auto] md:items-center md:gap-8">

@@ -1,9 +1,10 @@
 const DETAILS = [
-  ["Format", "Gummy"],
+  ["Made for", "Children first"],
+  ["First markets", "Ethiopia and East Africa"],
   ["Key ingredient", "Vitamin C"],
-  ["Stage", "Pre-production"],
+  ["Sugar", "Designed to be sugar-free"],
+  ["Stage", "Prototype developed"],
   ["Formulation and dosage", "Not yet final"],
-  ["Labelling", "Not yet final"],
 ];
 
 const Product = () => (
@@ -12,12 +13,13 @@ const Product = () => (
       <div>
         <h2 className="h2">Our first product</h2>
         <p className="lead mt-6">
-          We are developing vitamin C in gummy form, a familiar format that is
-          simple to take.
+          Children need vitamin C, and a gummy is a form they already know. We
+          want to offer it as a sweet they enjoy, without the added sugar
+          parents worry about.
         </p>
         <p className="lead mt-4">
-          Details will be published as they are confirmed. We would rather show
-          what is still open than promise what is not settled.
+          We have developed a prototype. Next, research will settle the
+          formulation, dosage and age guidance before anything goes on sale.
         </p>
       </div>
       <dl className="border-t-4 border-cobalt">
