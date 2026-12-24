@@ -1,3 +1,5 @@
+export const CONTACT_EMAIL = "bethlehem276@gmail.com";
+
 export const NAV_LINKS = [
   { name: "Product", href: "/#product" },
   { name: "Roadmap", href: "/#roadmap" },

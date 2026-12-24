@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 interface ContactProps {
   subject: string;
@@ -12,7 +13,7 @@ const MESSAGES: Partial<Record<Status, string>> = {
   sent: "Message sent. Thank you.",
   invalid: "Your message was not sent. Check your email address and try again.",
   limited: "Your message was not sent. Too many messages came from your network. Please try again in 10 minutes.",
-  failed: "Your message was not sent. Please try again.",
+  failed: `Your message was not sent. Please try again or email ${CONTACT_EMAIL}.`,
 };
 
 export default function Contact({ subject, onSubjectChange }: ContactProps) {
@@ -45,6 +46,10 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
           <h2 className="h2">Start a conversation</h2>
           <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-white/85">
             Tell us who you are and how you would like to work with Mel.
+          </p>
+          <p className="mt-6 text-white/85">
+            Or email us at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-words font-bold text-citrus underline">{CONTACT_EMAIL}</a>
           </p>
         </div>
         <form onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-surface p-6 sm:grid-cols-2 md:p-9">

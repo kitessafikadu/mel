@@ -15,10 +15,6 @@ const Hero = () => (
           <a href="#partners" className="btn btn-primary">Partner with us</a>
           <a href="#roadmap" className="btn btn-secondary">View the roadmap</a>
         </div>
-        <p className="mt-6 flex items-center gap-2.5 text-sm font-semibold text-body">
-          <span className="size-2.5 rounded-full bg-citrus-deep" aria-hidden="true" />
-          Not yet on sale
-        </p>
       </div>
       <GummyArt />
     </div>

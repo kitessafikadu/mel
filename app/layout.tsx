@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
+// Rebuild pages daily, so the footer year stays current without a deploy.
+export const revalidate = 86400;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },

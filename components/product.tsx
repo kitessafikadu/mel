@@ -4,7 +4,6 @@ const DETAILS = [
   ["Stage", "Pre-production"],
   ["Formulation and dosage", "Not yet final"],
   ["Labelling", "Not yet final"],
-  ["Availability", "Not yet on sale"],
 ];
 
 const Product = () => (

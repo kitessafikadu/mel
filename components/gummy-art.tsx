@@ -12,15 +12,14 @@ const Gummy = ({ x, y, s, r, top, side, delay }: { x: number; y: number; s: numb
 );
 
 const GummyArt = () => (
-  <figure className="overflow-hidden rounded-[2rem] rounded-tr-[8rem] bg-citrus">
+  <div className="overflow-hidden rounded-[2rem] rounded-tr-[8rem] bg-citrus">
     <svg viewBox="0 0 520 460" className="block w-full" aria-hidden="true">
       <circle cx="390" cy="120" r="190" fill="#ffc14d" />
       <Gummy x={190} y={175} s={0.95} r={-12} top="#ff8a1f" side="#d65f00" delay={150} />
       <Gummy x={355} y={285} s={1.15} r={9} top="#ff7a14" side="#c44f00" delay={310} />
       <Gummy x={135} y={335} s={0.62} r={7} top="#ff9d3b" side="#e06f00" delay={470} />
     </svg>
-    <figcaption className="px-6 pb-5 text-sm text-ink">Illustration only. The final product may look different.</figcaption>
-  </figure>
+  </div>
 );
 
 export default GummyArt;
