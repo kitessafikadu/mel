@@ -1,36 +1,109 @@
-# Mel Medicated Confectionery PLC
+<div align="center">
 
-> Sweetening the Path to Better Health
+<img src="public/assets/logos/logo.svg" alt="Mel" width="260">
 
-Modern landing page for Mel Medicated Confectionery PLC, built with React, Vite, TypeScript, Tailwind CSS, Framer Motion, Radix UI, and shadcn-style components.
+### Sweetening the path to better health
 
-## What’s Included
+The company website of Mel Medicated Confectionery PLC, which is developing a vitamin C gummy.<br>
+**Current stage: pre-production. Nothing is on sale.**
 
-- Hero, about, product, testimonial, FAQ, contact, and footer sections.
-- Product detail dialog for the featured catalog.
-- Responsive layout with animated interactions and polished UI components.
-- Custom favicon served from `public/assets/favicon.png`.
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploys_on-Vercel-black?logo=vercel)
 
-## Getting Started
+<img src="docs/preview.png" alt="Screenshot of the home page" width="840">
 
-Install dependencies, then start the development server:
+</div>
+
+## ✨ What's on the site
+
+| Section | Purpose |
+| --- | --- |
+| Hero | States the product and stage |
+| Product | What is known and what is not yet final |
+| Roadmap | Pre-production → production → market |
+| Partners | Routes for investors, manufacturers, distributors and health professionals |
+| Company | Founder |
+| FAQ and contact | Common questions and the enquiry form |
+
+## 🚀 Quick start
+
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The app runs on port `3000` by default.
+Open <http://localhost:3000>.
 
-## Available Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check types |
+| `npm test` | Test the contact endpoint |
 
-- `npm run dev` - start the Vite dev server.
-- `npm run build` - type-check and build for production.
-- `npm run lint` - run ESLint across the project.
-- `npm run typecheck` - run the TypeScript compiler without emitting files.
-- `npm run preview` - preview the production build locally.
+## 🗂️ Project structure
 
-## Notes
+```text
+app/
+  api/contact/route.js   Contact form endpoint
+  layout.tsx             Page shell and metadata
+  page.tsx               Home page
+  privacy/page.tsx       Privacy policy
+  globals.css            Colors, type and shared styles
+  manifest.ts            Web app manifest
+components/              One file per page section
+lib/constants.ts         Navigation, partner and FAQ content
+public/                  Favicons, app icons, social image, assets/logos, founder photo
+```
 
-- If you replace the favicon, update `public/assets/favicon.png` so the browser loads the new icon.
-- The page metadata in `index.html` is already configured for social previews and mobile web app behavior.
+## 🎨 Logo files
+
+All brand files live in `public/`.
+
+| File | Use |
+| --- | --- |
+| `assets/logos/logo.svg`, `logo.png` | Main logo, for light backgrounds |
+| `assets/logos/logo-reversed.svg`, `logo-reversed.png` | Dark-mode logo, for navy or dark backgrounds |
+| `assets/logos/mark.svg`, `mark.png` | The "m" mark alone |
+| `favicon.ico`, `icon.svg` | Browser tab icons |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (see `app/manifest.ts`) |
+| `apple-touch-icon.png` | iOS home screen icon |
+| `og.png` | Social sharing image (1200 x 630) |
+
+## ✉️ Contact form
+
+The form posts to `/api/contact`, which validates the input and forwards it to a Google Apps Script that writes to a Google Sheet. It includes a hidden spam trap and protection against spreadsheet formula injection.
+
+Set `CONTACT_SCRIPT_URL` to the script URL (see `.env.example`). Without it, every submission fails. Never commit the URL: this repository is public.
+
+Each IP address can send 5 messages per 10 minutes, counted per server instance.
+
+> [!IMPORTANT]
+> Use a test script for local development and Vercel previews, so test messages stay out of the real sheet.
+
+## 🎨 Brand
+
+| Color | Hex | Use |
+| --- | --- | --- |
+| Citrus | `#ffb020` | Vitamin C: hero and main buttons |
+| Cobalt | `#064c8f` | Links and accents |
+| Ink | `#041c47` | Text and dark sections |
+| Zest | `#fff1d6` | Hero background |
+
+Type: Manrope, self-hosted.
+
+## ☁️ Deployment
+
+Deploys on Vercel. `vercel.json` sets the framework to Next.js. Pushing a branch creates a preview. Work on `dev`, then open a pull request into `main`. GitHub Actions checks each one.
+
+The public address used in metadata is set in `app/layout.tsx`. Update it when a custom domain is added.
+
+## ✅ Content rules
+
+Do not add health claims, certifications, testimonials or availability statements without evidence and any required regulatory clearance.
