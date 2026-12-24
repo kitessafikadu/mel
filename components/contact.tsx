@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 interface ContactProps {
@@ -5,10 +6,12 @@ interface ContactProps {
   onSubjectChange: (subject: string) => void;
 }
 
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | "sent" | "invalid" | "limited" | "failed";
 
 const MESSAGES: Partial<Record<Status, string>> = {
   sent: "Message sent. Thank you.",
+  invalid: "Your message was not sent. Check your email address and try again.",
+  limited: "Your message was not sent. Too many messages came from your network. Please try again in 10 minutes.",
   failed: "Your message was not sent. Please try again.",
 };
 
@@ -23,6 +26,8 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
 
     try {
       const response = await fetch("/api/contact", { method: "POST", body });
+      if (response.status === 400) return setStatus("invalid");
+      if (response.status === 429) return setStatus("limited");
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       form.reset();
       onSubjectChange("");
@@ -70,7 +75,8 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
             {MESSAGES[status]}
           </p>
           <p className="text-sm text-body sm:col-span-2">
-            The details you enter are saved to a Google Sheet and used to respond to your enquiry.
+            The details you enter are saved to a Google Sheet and used to respond to your enquiry.{" "}
+            <Link href="/privacy" className="font-semibold text-cobalt underline">Privacy policy</Link>
           </p>
         </form>
       </div>

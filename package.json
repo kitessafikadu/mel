@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test app/api/contact/route.test.js"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

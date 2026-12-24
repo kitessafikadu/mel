@@ -1,9 +1,9 @@
 export const NAV_LINKS = [
-  { name: "Product", href: "#product" },
-  { name: "Roadmap", href: "#roadmap" },
-  { name: "Partners", href: "#partners" },
-  { name: "Company", href: "#company" },
-  { name: "FAQ", href: "#faq" },
+  { name: "Product", href: "/#product" },
+  { name: "Roadmap", href: "/#roadmap" },
+  { name: "Partners", href: "/#partners" },
+  { name: "Company", href: "/#company" },
+  { name: "FAQ", href: "/#faq" },
 ];
 
 export const PARTNERS = [

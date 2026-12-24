@@ -45,6 +45,7 @@ Open <http://localhost:3000>.
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check types |
+| `npm test` | Test the contact endpoint |
 
 ## 🗂️ Project structure
 
@@ -53,6 +54,7 @@ app/
   api/contact/route.js   Contact form endpoint
   layout.tsx             Page shell and metadata
   page.tsx               Home page
+  privacy/page.tsx       Privacy policy
   globals.css            Colors, type and shared styles
   manifest.ts            Web app manifest
 components/              One file per page section
@@ -78,10 +80,12 @@ All brand files live in `public/`.
 
 The form posts to `/api/contact`, which validates the input and forwards it to a Google Apps Script that writes to a Google Sheet. It includes a hidden spam trap and protection against spreadsheet formula injection.
 
-To use a different script, set `CONTACT_SCRIPT_URL` (see `.env.example`).
+Set `CONTACT_SCRIPT_URL` to the script URL (see `.env.example`). Without it, every submission fails. Never commit the URL: this repository is public.
+
+Each IP address can send 5 messages per 10 minutes, counted per server instance.
 
 > [!IMPORTANT]
-> Submitting the form locally writes to the real sheet unless you set `CONTACT_SCRIPT_URL` to a test script.
+> Use a test script for local development and Vercel previews, so test messages stay out of the real sheet.
 
 ## 🎨 Brand
 
@@ -96,7 +100,7 @@ Type: Manrope, self-hosted.
 
 ## ☁️ Deployment
 
-Deploys on Vercel. `vercel.json` sets the framework to Next.js. Pushing a branch creates a preview.
+Deploys on Vercel. `vercel.json` sets the framework to Next.js. Pushing a branch creates a preview. Work on `dev`, then open a pull request into `main`. GitHub Actions checks each one.
 
 The public address used in metadata is set in `app/layout.tsx`. Update it when a custom domain is added.
 

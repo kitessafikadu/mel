@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { NAV_LINKS } from "@/lib/constants";
 
 const Footer = () => (
@@ -11,8 +12,8 @@ const Footer = () => (
           <p className="mt-2">Sweetening the path to better health</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-7 gap-y-3">
-          {[...NAV_LINKS, { name: "Contact", href: "#contact" }].map((link) => (
-            <a key={link.name} href={link.href} className="font-semibold hover:text-white">{link.name}</a>
+          {[...NAV_LINKS, { name: "Contact", href: "/#contact" }, { name: "Privacy", href: "/privacy" }].map((link) => (
+            <Link key={link.name} href={link.href} className="font-semibold hover:text-white">{link.name}</Link>
           ))}
         </nav>
       </div>
