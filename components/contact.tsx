@@ -80,7 +80,7 @@ export default function Contact({ subject, onSubjectChange }: ContactProps) {
             {MESSAGES[status]}
           </p>
           <p className="text-sm text-body sm:col-span-2">
-            The details you enter are saved to a Google Sheet and used to respond to your enquiry.{" "}
+            The details you enter are sent to our team and used only to respond to your enquiry.{" "}
             <Link href="/privacy" className="font-semibold text-cobalt underline">Privacy policy</Link>
           </p>
         </form>

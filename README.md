@@ -79,14 +79,21 @@ All brand files live in `public/`.
 
 ## ✉️ Contact form
 
-The form posts to `/api/contact`, which validates the input and forwards it to a Google Apps Script that writes to a Google Sheet. It includes a hidden spam trap and protection against spreadsheet formula injection.
+The form posts to `/api/contact`, which validates the input and sends it to every channel you configure. It includes a hidden spam trap. Each IP address can send 5 messages per 10 minutes, counted per server instance.
 
-Set `CONTACT_SCRIPT_URL` to the script URL (see `.env.example`). Without it, every submission fails. Never commit the URL: this repository is public.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Emails each message through Resend |
+| `RESEND_FROM` | Sender, on a domain verified in Resend, such as `Mel <website@your-domain>` |
+| `CONTACT_TO` | Recipient, defaults to `bethlehem276@gmail.com` |
+| `CONTACT_SCRIPT_URL` | Saves each message to a Google Sheet through an Apps Script |
 
-Each IP address can send 5 messages per 10 minutes, counted per server instance.
+Set `RESEND_API_KEY`, `CONTACT_SCRIPT_URL` or both. With neither, every submission fails. With both, the form succeeds if at least one works, and the other's error is logged.
+
+Without `RESEND_FROM`, Resend's test sender is used. It only delivers to the address of the Resend account itself.
 
 > [!IMPORTANT]
-> Use a test script for local development and Vercel previews, so test messages stay out of the real sheet.
+> Never commit these values: this repository is public. With real values in `.env`, the local form sends real messages.
 
 ## 🎨 Brand
 
@@ -103,7 +110,7 @@ Type: Manrope, self-hosted.
 
 ## 🧱 Backend
 
-`app/api/` holds thin endpoints that read a request and return a response. `server/` holds the logic behind them. Never import `server/` from a client component. To store enquiries somewhere other than the Google Sheet, change `saveContact` in `server/contact.js`.
+`app/api/` holds thin endpoints that read a request and return a response. `server/` holds the logic behind them. Never import `server/` from a client component. To add or replace a delivery channel, change `saveContact` in `server/contact.js`.
 
 ## ☁️ Deployment
 

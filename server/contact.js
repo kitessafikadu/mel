@@ -3,22 +3,58 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Returns the cleaned fields, or null when the input is invalid.
 export function parseContact(input) {
-  const output = new URLSearchParams();
+  const fields = {};
   for (const [name, max] of Object.entries(FIELDS)) {
     const value = (input.get(name) ?? "").trim();
     if (!value || value.length > max) return null;
-    // Stop spreadsheet formula injection.
-    output.set(name, /^[=+\-@]/.test(value) ? `'${value}` : value);
+    fields[name] = value;
   }
-  return EMAIL.test(output.get("Email Address")) ? output : null;
+  return EMAIL.test(fields["Email Address"]) ? fields : null;
 }
 
-// Forwards the fields to Google Apps Script. Throws when they were not saved.
+// Uses every configured channel. Throws only when none of them took the message,
+// so a visitor is not asked to resend something Mel already has.
 export async function saveContact(fields) {
-  if (!process.env.CONTACT_SCRIPT_URL) throw new Error("CONTACT_SCRIPT_URL is not set");
+  const channels = [];
+  if (process.env.RESEND_API_KEY) channels.push(sendEmail(fields));
+  if (process.env.CONTACT_SCRIPT_URL) channels.push(saveToSheet(fields));
+  if (!channels.length) throw new Error("Set RESEND_API_KEY or CONTACT_SCRIPT_URL");
+
+  const errors = (await Promise.allSettled(channels))
+    .filter((result) => result.status === "rejected")
+    .map((result) => result.reason);
+  if (errors.length === channels.length) throw new AggregateError(errors, "Contact message was not delivered");
+  errors.forEach((error) => console.error(error));
+}
+
+async function sendEmail(fields) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || "Mel website <onboarding@resend.dev>",
+      to: process.env.CONTACT_TO || "bethlehem276@gmail.com",
+      reply_to: fields["Email Address"],
+      subject: `Mel website: ${fields.Subject.replace(/\s+/g, " ")}`,
+      text: `From: ${fields["Full Name"]} <${fields["Email Address"]}>\n\n${fields.Message}`,
+    }),
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!response.ok) throw new Error(`Resend rejected the email (${response.status}): ${await response.text()}`);
+}
+
+async function saveToSheet(fields) {
+  const body = new URLSearchParams();
+  for (const [name, value] of Object.entries(fields)) {
+    // Stop spreadsheet formula injection.
+    body.set(name, /^[=+\-@]/.test(value) ? `'${value}` : value);
+  }
   const upstream = await fetch(process.env.CONTACT_SCRIPT_URL, {
     method: "POST",
-    body: fields,
+    body,
     signal: AbortSignal.timeout(9000),
   });
   const text = await upstream.text();

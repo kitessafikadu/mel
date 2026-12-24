@@ -23,7 +23,7 @@ const SECTIONS = [
   },
   {
     title: "Where it is stored",
-    text: "Messages are saved to a Google Sheet. Vercel hosts this website and processes your request when you visit or send a message. Both companies may process data outside your country.",
+    text: "Messages are emailed to us through Resend and stored in our Gmail inbox. They may also be saved to a Google Sheet. Vercel hosts this website and processes your request when you visit or send a message. These companies may process data outside your country.",
   },
   {
     title: "How long we keep it",
